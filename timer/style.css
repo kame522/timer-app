@@ -1,0 +1,156 @@
+:root { /* サイト全体で使う色や影を変数としてまとめます。 */
+  --bg: #f4f7fb; /* ページ背景の色です。 */
+  --panel: #ffffff; /* タイマーパネルの背景色です。 */
+  --text: #1d2733; /* メイン文字色です。 */
+  --muted: #687586; /* 補足テキストに使う薄めの文字色です。 */
+  --accent: #0f766e; /* メインボタンや強調表示に使う色です。 */
+  --accent-dark: #115e59; /* メインボタンにマウスを乗せたときの濃い色です。 */
+  --line: #d8e0ea; /* 枠線に使う色です。 */
+  --danger: #b42318; /* タイマー終了時のメッセージに使う色です。 */
+  --shadow: 0 18px 55px rgba(31, 41, 55, 0.14); /* パネルに付ける影です。 */
+} /* 変数定義の終わりです。 */
+
+* { /* すべての要素に共通の設定をします。 */
+  box-sizing: border-box; /* paddingやborderを幅の中に含めて計算しやすくします。 */
+} /* 共通設定の終わりです。 */
+
+body { /* ページ全体の見た目を設定します。 */
+  margin: 0; /* ブラウザ標準の余白を消します。 */
+  min-height: 100vh; /* 画面の高さ全体を最低限使います。 */
+  font-family: Arial, "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif; /* 文字のフォントを指定します。 */
+  color: var(--text); /* ページ全体の基本文字色を指定します。 */
+  background: var(--bg); /* ページ背景色を指定します。 */
+} /* body設定の終わりです。 */
+
+button, /* ボタンに共通のフォント設定をします。 */
+input { /* 入力欄に共通のフォント設定をします。 */
+  font: inherit; /* 親要素と同じフォントを使います。 */
+} /* ボタンと入力欄の共通設定の終わりです。 */
+
+.timer-app { /* タイマーアプリ全体の配置を設定します。 */
+  min-height: 100vh; /* 画面の高さ全体を使います。 */
+  display: grid; /* 中央配置しやすいgridレイアウトを使います。 */
+  place-items: center; /* 中身を縦横中央に配置します。 */
+  padding: 24px; /* 画面端との余白を作ります。 */
+} /* アプリ全体の設定の終わりです。 */
+
+.timer-panel { /* タイマーの白いパネルを設定します。 */
+  width: min(100%, 440px); /* 最大440px、狭い画面では100%幅にします。 */
+  padding: 32px; /* パネル内側の余白を作ります。 */
+  background: var(--panel); /* パネルの背景を白にします。 */
+  border: 1px solid var(--line); /* パネルに薄い枠線を付けます。 */
+  border-radius: 8px; /* パネルの角を少し丸くします。 */
+  box-shadow: var(--shadow); /* パネルに影を付けて浮かせます。 */
+  text-align: center; /* パネル内の文字を中央揃えにします。 */
+} /* タイマーパネル設定の終わりです。 */
+
+.timer-label { /* 上部の小さなラベルを設定します。 */
+  margin: 0 0 12px; /* 下にだけ12pxの余白を作ります。 */
+  color: var(--muted); /* 控えめな文字色にします。 */
+  font-size: 14px; /* 文字サイズを14pxにします。 */
+  font-weight: 700; /* 太字にします。 */
+  letter-spacing: 0; /* 文字間隔を標準にします。 */
+  text-transform: uppercase; /* 英字を大文字表示にします。 */
+} /* ラベル設定の終わりです。 */
+
+.timer-display { /* 残り時間の大きな表示を設定します。 */
+  margin: 0 0 28px; /* 下に28pxの余白を作ります。 */
+  font-size: 72px; /* 時間を大きく表示します。 */
+  line-height: 1; /* 行の高さを文字サイズと同じくらいにします。 */
+  font-variant-numeric: tabular-nums; /* 数字の幅をそろえて表示の揺れを防ぎます。 */
+} /* 時間表示設定の終わりです。 */
+
+.time-inputs { /* 分と秒の入力欄を並べる設定です。 */
+  display: grid; /* gridレイアウトを使います。 */
+  grid-template-columns: 1fr 1fr; /* 分と秒を同じ幅で2列にします。 */
+  gap: 12px; /* 入力欄同士の間隔を12pxにします。 */
+  margin-bottom: 20px; /* 下のボタンとの間に余白を作ります。 */
+} /* 入力欄エリア設定の終わりです。 */
+
+.time-inputs label { /* 入力欄のラベル部分を設定します。 */
+  display: grid; /* ラベル文字と入力欄を縦に並べます。 */
+  gap: 6px; /* ラベル文字と入力欄の間隔を6pxにします。 */
+  text-align: left; /* ラベル内の文字を左揃えにします。 */
+  color: var(--muted); /* ラベル文字を控えめな色にします。 */
+  font-size: 13px; /* ラベル文字を少し小さくします。 */
+  font-weight: 700; /* ラベル文字を太字にします。 */
+} /* 入力ラベル設定の終わりです。 */
+
+.time-inputs input { /* 分と秒の入力欄の見た目を設定します。 */
+  width: 100%; /* ラベル内いっぱいに広げます。 */
+  padding: 12px; /* 入力欄の内側に余白を作ります。 */
+  color: var(--text); /* 入力文字の色を指定します。 */
+  border: 1px solid var(--line); /* 入力欄に枠線を付けます。 */
+  border-radius: 6px; /* 入力欄の角を少し丸くします。 */
+  background: #fbfdff; /* 入力欄の背景を少し明るい色にします。 */
+} /* 入力欄設定の終わりです。 */
+
+.time-inputs input:focus { /* 入力欄が選択されたときの見た目を設定します。 */
+  outline: 3px solid rgba(15, 118, 110, 0.18); /* 選択中だと分かる外枠を表示します。 */
+  border-color: var(--accent); /* 選択中の枠線をアクセント色にします。 */
+} /* 入力欄フォーカス設定の終わりです。 */
+
+.button-row { /* Start、Pause、Resetボタンの並びを設定します。 */
+  display: grid; /* gridレイアウトを使います。 */
+  grid-template-columns: repeat(3, 1fr); /* 3つのボタンを同じ幅で横に並べます。 */
+  gap: 10px; /* ボタン同士の間隔を10pxにします。 */
+} /* ボタン行設定の終わりです。 */
+
+button { /* すべてのボタンの基本デザインを設定します。 */
+  min-height: 44px; /* 押しやすい高さを確保します。 */
+  border: 1px solid var(--line); /* ボタンに枠線を付けます。 */
+  border-radius: 6px; /* ボタンの角を少し丸くします。 */
+  background: #ffffff; /* 通常ボタンの背景を白にします。 */
+  color: var(--text); /* ボタン文字の色を指定します。 */
+  cursor: pointer; /* マウスを乗せたときにクリックできる形にします。 */
+} /* ボタン基本設定の終わりです。 */
+
+button:hover { /* ボタンにマウスを乗せたときの見た目を設定します。 */
+  border-color: var(--accent); /* 枠線をアクセント色に変えます。 */
+} /* ボタンhover設定の終わりです。 */
+
+button:disabled { /* ボタンが無効化されたときの見た目を設定します。 */
+  cursor: not-allowed; /* クリックできないことをカーソルで示します。 */
+  opacity: 0.55; /* 薄く表示して無効状態を分かりやすくします。 */
+} /* 無効ボタン設定の終わりです。 */
+
+.primary-button { /* Startボタンを目立たせる設定です。 */
+  border-color: var(--accent); /* 枠線をアクセント色にします。 */
+  background: var(--accent); /* 背景をアクセント色にします。 */
+  color: #ffffff; /* 文字色を白にします。 */
+} /* メインボタン設定の終わりです。 */
+
+.primary-button:hover { /* Startボタンにマウスを乗せたときの設定です。 */
+  border-color: var(--accent-dark); /* 枠線を濃いアクセント色にします。 */
+  background: var(--accent-dark); /* 背景を濃いアクセント色にします。 */
+} /* メインボタンhover設定の終わりです。 */
+
+.status-text { /* 状態メッセージの見た目を設定します。 */
+  min-height: 22px; /* メッセージが変わっても高さが急に変わらないようにします。 */
+  margin: 18px 0 0; /* 上に18pxの余白を作ります。 */
+  color: var(--muted); /* 通常時のメッセージ色を控えめにします。 */
+  font-size: 14px; /* メッセージ文字サイズを14pxにします。 */
+} /* 状態メッセージ設定の終わりです。 */
+
+.status-text.is-finished { /* タイマー終了時のメッセージを目立たせます。 */
+  color: var(--danger); /* 終了メッセージを赤系の色にします。 */
+  font-weight: 700; /* 終了メッセージを太字にします。 */
+} /* 終了メッセージ設定の終わりです。 */
+
+@media (max-width: 420px) { /* 画面幅が420px以下のスマホ向け設定です。 */
+  .timer-app { /* スマホ表示でのアプリ全体設定です。 */
+    padding: 16px; /* スマホでは画面端の余白を少し小さくします。 */
+  } /* スマホ用アプリ全体設定の終わりです。 */
+
+  .timer-panel { /* スマホ表示でのパネル設定です。 */
+    padding: 24px 18px; /* スマホではパネル内の横余白を少し小さくします。 */
+  } /* スマホ用パネル設定の終わりです。 */
+
+  .timer-display { /* スマホ表示での時間表示設定です。 */
+    font-size: 54px; /* スマホでは時間表示を少し小さくします。 */
+  } /* スマホ用時間表示設定の終わりです。 */
+
+  .button-row { /* スマホ表示でのボタン配置設定です。 */
+    grid-template-columns: 1fr; /* ボタンを横並びではなく縦に並べます。 */
+  } /* スマホ用ボタン配置設定の終わりです。 */
+} /* スマホ向け設定の終わりです。 */

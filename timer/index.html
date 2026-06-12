@@ -1,0 +1,38 @@
+<!DOCTYPE html> <!-- このファイルがHTML5で書かれていることをブラウザに伝えます。 -->
+<html lang="ja"> <!-- ページの言語が日本語であることを示します。 -->
+<head> <!-- ページの設定情報をまとめる場所です。 -->
+  <meta charset="UTF-8"> <!-- 日本語などの文字を正しく表示するための文字コード設定です。 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- スマホでも画面幅に合わせて表示する設定です。 -->
+  <title>Timer</title> <!-- ブラウザのタブに表示されるページタイトルです。 -->
+  <link rel="stylesheet" href="style.css"> <!-- CSSファイルを読み込んでデザインを適用します。 -->
+</head> <!-- headの終わりです。 -->
+<body> <!-- 実際にブラウザ画面へ表示する内容を置く場所です。 -->
+  <main class="timer-app"> <!-- タイマーアプリ全体を囲むメイン領域です。 -->
+    <section class="timer-panel" aria-label="タイマー"> <!-- タイマー本体のパネルを作り、読み上げ用の名前を付けます。 -->
+      <p class="timer-label">Countdown Timer</p> <!-- タイマーの小さな見出しを表示します。 -->
+      <h1 class="timer-display" id="timer-display">05:00</h1> <!-- 残り時間を大きく表示します。JavaScriptからidで操作します。 -->
+
+      <div class="time-inputs" aria-label="時間設定"> <!-- 分と秒の入力欄をまとめる領域です。 -->
+        <label> <!-- 分入力欄のラベルと入力欄をひとまとめにします。 -->
+          <span>分</span> <!-- 入力欄が「分」を表すことを表示します。 -->
+          <input id="minutes-input" type="number" min="0" max="999" value="5"> <!-- 分を数値で入力する欄です。初期値は5分です。 -->
+        </label> <!-- 分入力欄のまとまりの終わりです。 -->
+        <label> <!-- 秒入力欄のラベルと入力欄をひとまとめにします。 -->
+          <span>秒</span> <!-- 入力欄が「秒」を表すことを表示します。 -->
+          <input id="seconds-input" type="number" min="0" max="59" value="0"> <!-- 秒を数値で入力する欄です。0秒から59秒まで入力できます。 -->
+        </label> <!-- 秒入力欄のまとまりの終わりです。 -->
+      </div> <!-- 時間設定エリアの終わりです。 -->
+
+      <div class="button-row"> <!-- 操作用ボタンを横並びにする領域です。 -->
+        <button class="primary-button" id="start-button" type="button">Start</button> <!-- タイマーを開始するボタンです。 -->
+        <button id="pause-button" type="button">Pause</button> <!-- タイマーを一時停止するボタンです。 -->
+        <button id="reset-button" type="button">Reset</button> <!-- タイマーを初期設定時間に戻すボタンです。 -->
+      </div> <!-- ボタンエリアの終わりです。 -->
+
+      <p class="status-text" id="status-text" aria-live="polite">時間を設定してStartを押してください。</p> <!-- 現在の状態や完了メッセージを表示します。 -->
+    </section> <!-- タイマーパネルの終わりです。 -->
+  </main> <!-- メイン領域の終わりです。 -->
+
+  <script src="script.js"></script> <!-- JavaScriptファイルを読み込んでタイマー機能を動かします。 -->
+</body> <!-- bodyの終わりです。 -->
+</html> <!-- HTML文書の終わりです。 -->
